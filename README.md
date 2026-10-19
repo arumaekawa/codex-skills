@@ -275,6 +275,9 @@ the skills separately through the Codex plugin manager.
 
 ## Release history
 
+- [v0.5.0](https://github.com/arumaekawa/codex-skills/releases/tag/v0.5.0) —
+  Added repository, worktree, and wiki-backed project skill workflows, and updated
+  fast-worker to gpt-6-luna.
 - [v0.4.0](https://github.com/arumaekawa/codex-skills/releases/tag/v0.4.0) —
   Added advisor and fast-worker agents, documented role selection, set reviewer
   reasoning to medium, and simplified project agent rules.
