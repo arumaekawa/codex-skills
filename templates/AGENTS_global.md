@@ -45,6 +45,22 @@ Run multiple subagents in parallel only for independent, non-overlapping tasks w
 - `code-reviewer`: Independently review changes for defects and verification gaps.
 - `fast-worker`: Handle straightforward, bounded tasks.
 
+### Advisor Consultations
+
+For work that requires judgment, consult `advisor`:
+
+- After initial investigation, before settling on specifications, design,
+  a work plan, or a fix strategy.
+- When failures recur, evidence contradicts expectations, or the approach
+  needs to change.
+- Before drawing conclusions or choosing next steps from multiple
+  subagent investigations or reviews.
+- Before declaring completion, once deliverables and verification results
+  are available.
+
+Combine consultations that address the same decision. Skip simple factual
+lookups and mechanical changes.
+
 ## Coding Guidelines
 
 - Prefer direct, readable changes over premature abstraction.
