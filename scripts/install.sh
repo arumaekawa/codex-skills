@@ -5,7 +5,7 @@ set -eu
 script_dir=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
 . "$script_dir/common.sh"
 
-mode=link
+mode=
 backup_conflicts=false
 component=
 
@@ -14,6 +14,7 @@ usage() {
 Usage: install.sh <agents|templates> [--link|--copy] [--backup]
 
 Install one local codex-skills component.
+Defaults: copy for agents, link for templates.
 Existing targets are refused unless --backup is given.
 EOF
 }
@@ -34,6 +35,12 @@ while [ "$#" -gt 0 ]; do
 done
 
 [ -n "$component" ] || { usage >&2; die "A component is required."; }
+if [ -z "$mode" ]; then
+  case "$component" in
+    agents) mode=copy ;;
+    templates) mode=link ;;
+  esac
+fi
 validate_state_root
 state_dir=$(component_state_dir "$component")
 [ ! -e "$state_dir" ] || die "The $component component is already recorded at $state_dir. Run update.sh or uninstall.sh first."

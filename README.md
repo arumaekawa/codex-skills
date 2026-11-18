@@ -42,7 +42,7 @@ Clone the repository and install the custom agent definitions:
 ```sh
 git clone https://github.com/arumaekawa/codex-skills.git
 cd codex-skills
-./scripts/install.sh agents --link --backup
+./scripts/install.sh agents --copy --backup
 ```
 
 Included custom agents:
@@ -190,23 +190,24 @@ templates/AGENTS_global.md   → $CODEX_HOME/AGENTS.md
 templates/AGENTS_project.md  → $CODEX_HOME/templates/AGENTS.md
 ```
 
-`CODEX_HOME` defaults to `~/.codex`. Link mode is recommended for a persistent
-checkout and is the default. Install agents and templates in separate steps;
-each component can use link or copy mode independently. Copy mode is useful in a
-disposable environment or container:
+`CODEX_HOME` defaults to `~/.codex`. Agents default to copy mode because the
+Codex custom-agent loader can reject symbolic links with `Too many levels of
+symbolic links`, causing agent startup to fail. Templates default to link mode
+for a persistent checkout. Install the components separately:
 
 ```sh
-./scripts/install.sh agents --link
-./scripts/install.sh templates --link
 ./scripts/install.sh agents --copy
-./scripts/install.sh templates --copy
+./scripts/install.sh templates --link
 ```
+
+Explicit `--link` and `--copy` flags override either component's default.
+Use copy mode for templates too in a disposable environment or container.
 
 Existing targets are refused by default. To preserve them under
 `$CODEX_HOME/backups/` and continue, use:
 
 ```sh
-./scripts/install.sh agents --link --backup
+./scripts/install.sh agents --copy --backup
 ./scripts/install.sh templates --link --backup
 ```
 
@@ -233,6 +234,17 @@ all recorded local components. Use `./scripts/update.sh --no-pull` after updatin
 the checkout separately. If a release adds or removes a managed file, uninstall
 and reinstall that component.
 
+To migrate an existing linked agent installation to copy mode:
+
+```sh
+./scripts/uninstall.sh agents
+./scripts/install.sh agents --copy --backup
+```
+
+`update.sh` preserves each component's installed mode, so migration requires
+reinstallation. After editing agent definitions locally, run
+`./scripts/update.sh --no-pull` to refresh the installed copies.
+
 ### Project initialization
 
 ```sh
@@ -249,6 +261,7 @@ overwrites an existing file.
 ./scripts/verify.sh --installed
 ./scripts/verify.sh --installed agents
 ./scripts/verify.sh --installed templates
+python3 scripts/test-install.py
 ```
 
 The first command validates the repository structure, selected skill set, plugin
@@ -300,9 +313,8 @@ codex plugin add codex-skills@codex-skills
 
 The helper updates `.codex-plugin/plugin.json`; keep the cachebuster while
 testing and restore it before committing unless the change is intentional.
-Linked agents and templates already reference the checkout, so use
-`./scripts/update.sh --no-pull` only to validate them. Start a new Codex task
-after either kind of change.
+Run `./scripts/update.sh --no-pull` to refresh copied agents and validate linked
+templates. Start a new Codex task after either kind of change.
 
 ## Feedback
 

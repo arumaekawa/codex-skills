@@ -15,7 +15,7 @@ and installation and validation tools in `scripts/`.
 ## Commands
 
 - Validate the repository: `./scripts/verify.sh`.
-- Install agents: `./scripts/install.sh agents --link --backup`.
+- Install agents: `./scripts/install.sh agents --copy --backup`.
 - Install templates: `./scripts/install.sh templates --link --backup`.
 - Validate installed components: `./scripts/verify.sh --installed`.
 
