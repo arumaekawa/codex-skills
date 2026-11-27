@@ -66,6 +66,7 @@ design-first
 implementation-workflow
 manage-git-worktrees
 plan-driven-development
+review-code
 setup-wiki-backed-project-skills
 subagent-supervision
 task-brief

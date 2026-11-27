@@ -91,11 +91,11 @@ Use the following review cycle:
 1. `code-reviewer` reviews the implementation and reports findings.
 2. Evaluate the findings and decide the required action.
 3. Address accepted findings, update the Implementation Note, and rerun relevant verification.
-4. Ask the same `code-reviewer` to verify the resolutions and review the resulting implementation for remaining or newly introduced issues.
+4. Give the same `code-reviewer` the previous findings, the updated diff, and the verification results. Ask it to verify the resolutions and check for remaining or newly introduced issues.
 
-Repeat until the `code-reviewer` reports no unresolved findings. Then decide whether to accept the implementation or reopen an earlier step. Keep step 3 incomplete until the implementation is accepted.
+Repeat until required fixes and questions that affect acceptance are resolved. Optional improvements can remain open. Then decide whether to accept the implementation or reopen an earlier step. Keep step 3 incomplete until the implementation is accepted.
 
-If the user explicitly prohibits subagent use, perform the review directly and record that it was not independent.
+If the user explicitly prohibits subagent use, perform the review directly with `$review-code` and record that it was not independent.
 
 Update the Implementation Note: Progress, Review, and Implementation Record > Changes and Verification Results.
 
@@ -114,7 +114,7 @@ Confirm that:
 - steps 1 through 4 are complete and the Implementation Note reflects the final state
 - the implementation matches the final Task Definition and Design
 - verification supports the requested and preserved behavior and relevant failure paths
-- the `code-reviewer` reports no unresolved findings
+- the review has no unresolved required fixes or unanswered questions that affect acceptance
 
 If any condition is unmet, reopen the earliest affected step. Otherwise, mark the task and Implementation Note as complete.
 
@@ -216,7 +216,7 @@ Use this template:
 
 - Finding: {Review finding}
   Resolution: {Change made, reason no change was needed, or accepted risk}
-- Review status: {Findings remain or no unresolved findings}
+- Review status: {Outstanding required fixes or questions affecting acceptance, or none}
 - Decision: {Accept the implementation or reopen an earlier step}
 
 ## Documentation

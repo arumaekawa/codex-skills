@@ -101,6 +101,7 @@ These skills plan and carry out development work alongside repository instructio
 | [plan-driven-development](skills/plan-driven-development/SKILL.md) | Manages and executes long-running work through a living ExecPlan organized into phases and bounded tasks. | When one Goal requires multiple dependent tasks or work spans phases or sessions. |
 | [implementation-workflow](skills/implementation-workflow/SKILL.md) | Executes one cohesive feature or behavior change from design through verification and independent review, using a living Implementation Note to track decisions and results. | For non-trivial feature implementations and behavior changes. |
 | [test-driven-debug](skills/test-driven-debug/SKILL.md) | Traces bugs to their cause and uses a regression-test Red-Green cycle with focused preservation tests when needed, recorded in a living Debug Note. | For bug fixes and corrections to unintended behavior, including issues found during code review or testing. |
+| [review-code](skills/review-code/SKILL.md) | Reviews changes for simplicity, readability, consistency, and correctness, and reports a change summary and prioritized findings. | When reviewing a code change, including research and development code. |
 | [subagent-supervision](skills/subagent-supervision/SKILL.md) | Guides bounded delegation and critical evaluation of subagent reports. | Whenever work is delegated to one or more subagents. |
 
 ### Code Design
