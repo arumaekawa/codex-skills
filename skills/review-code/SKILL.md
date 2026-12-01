@@ -5,7 +5,12 @@ description: Review code changes, including research and development code, for s
 
 # Code Review
 
-1. **List the changes.** Read the request and the diff in scope. Write one short bullet per substantive change, starting with a descriptive title. Include its purpose or effect when it helps explain the change.
+1. **List the changes.** Read the request and the diff in scope. Group substantive changes under the categories below before starting the review. Write one short bullet per change, starting with a descriptive title. Include its purpose or effect when helpful.
+
+   - **New experiment configs.** Configuration files or presets added to run new experiments.
+   - **New features or methods.** New capabilities, algorithms, or evaluation methods.
+   - **Specification or workflow changes.** Changes to existing behavior, defaults, contracts, or operating procedures.
+   - **Other.** Changes outside the categories above, such as internal refactors.
 
 2. **Review from three perspectives.** Identify potential problems, points where the author's intent needs clarification, and opportunities to improve or simplify the code. Inspect existing code, callers, and tests as needed to support your judgment.
 
@@ -37,7 +42,7 @@ description: Review code changes, including research and development code, for s
 
 4. **Report the change summary and review results.** Begin with the summary from step 1, even if there are no findings. Drop disproportionate findings and group the rest under Review results. Give each finding a priority from P0 (most urgent) to P3 (lowest priority) based on its impact and urgency, alongside its location and rationale. List higher-priority findings first within each group.
 
-   - **Change summary.** List the changes from step 1 as bullets.
+   - **Change summary.** Report the titled bullets from step 1 under the same four category headings.
    - **Review results.**
      - **Clarify intent.** State what you need to ask the author and how the answer would affect your judgment.
      - **Required fix.** Describe when the issue occurs and what it affects. Describe the fix in a separate **Recommended change** item.
@@ -47,9 +52,22 @@ description: Review code changes, including research and development code, for s
 
 ### Change summary
 
+#### New experiment configs
+
+- **Checkpoint comparison preset.** Adds a config for evaluating candidate checkpoints on the validation split.
+
+#### New features or methods
+
 - **Validation-split evaluation.** Adds a mode for comparing checkpoints before evaluating on the test set.
+
+#### Specification or workflow changes
+
 - **Metric aggregation.** Computes the reported loss as the mean of batch means.
 - **Deterministic GPU default.** Enables deterministic GPU execution for all evaluation runs.
+
+#### Other
+
+- **Evaluation test fixtures.** Moves shared fixtures into the existing test fixture module.
 
 ### Review results
 
