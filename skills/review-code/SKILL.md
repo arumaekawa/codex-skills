@@ -33,6 +33,7 @@ description: Review code changes, including research and development code, for s
 
    - Is the intent clear, and does the implementation match it?
    - Do existing paths still work? Do added constraints narrow the inputs, settings, or environments they previously supported?
+   - Does the change hard-code values that should vary by user, machine, or run, such as local paths, hostnames, or experiment settings?
    - Do the tests cover the intended behavior and the existing behavior the change could break?
    - Are any tests or verification steps redundant, or do they cover scenarios beyond realistic use?
 
